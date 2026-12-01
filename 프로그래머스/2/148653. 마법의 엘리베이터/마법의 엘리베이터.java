@@ -1,18 +1,14 @@
 class Solution {
     public int solution(int storey) {
         int stone = 0;
-        char[] charNums = String.valueOf(storey).toCharArray();
-        int[] nums = new int[charNums.length];
-        for (int i = 0; i < nums.length; i++) nums[i] = charNums[i] - '0';
-        for (int i = nums.length - 1; i >= 0; i--) {
-            if (nums[i] < 5 || (nums[i] == 5 && (i == 0 || nums[i - 1] < 5))) {
-                stone += nums[i];
+        while (storey > 0) {
+            int digit = storey % 10;
+            storey /= 10;
+            if (digit > 5 || (digit == 5 && storey % 10 >= 5)) {
+                stone += 10 - digit;
+                storey++;
             } else {
-                if (nums[i] != 10) {
-                    stone += 10 - nums[i];
-                }
-                if (i > 0) nums[i - 1] += 1;
-                else return ++stone;
+                stone += digit;
             }
         }
         return stone;
