@@ -1,15 +1,16 @@
+import java.util.*;
+
 class Solution {
     public long solution(int[] weights) {
+        Map<Double, Integer> map = new HashMap<>();
+        Arrays.sort(weights);
         long answer = 0;
-        long[] people = new long[1000 + 1];
-        for (int w : weights) people[w]++;
-        for (int i = 100; i <= 1000; i++) {
-            if (people[i] != 0 && i % 2 == 0 && people[i / 2] != 0) answer += people[i] * people[i / 2];
-            if (people[i] != 0 && i % 3 == 0 && people[i / 3 * 2] != 0) answer += people[i] * people[i / 3 * 2];
-            if (people[i] != 0 && i % 4 == 0 && people[i / 4 * 3] != 0) answer += people[i] * people[i / 4 * 3];
-        }
-        for (long p : people) {
-            if (p != 0) answer += p * (p - 1) / 2;
+        for (double w : weights) {
+            answer += map.getOrDefault(w, 0);
+            map.put(w, map.getOrDefault(w, 0) + 1);
+            map.put(w * 3 / 2, map.getOrDefault(w * 3 / 2, 0) + 1);
+            map.put(w * 4 / 3, map.getOrDefault(w * 4 / 3, 0) + 1);
+            map.put(w * 2, map.getOrDefault(w * 2, 0) + 1);
         }
         return answer;
     }
